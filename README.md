@@ -2,16 +2,7 @@
 
 A mock Spring Boot 4 service for [CVE Auto-Fix](https://github.com/leonalessio/leonalessio-acs-project). Stores customers in an embedded H2 database (`POST /customers`, `GET /customers/{id}`) and records activity with Log4j 1 (`GET /activity`).
 
-It carries deliberately old dependencies. Don't upgrade them by hand: the pipeline's evaluation compares its results with the expected outcomes below.
-
-## Planted vulnerabilities
-
-| Planted dependency | Level | Expected outcome |
-| --- | --- | --- |
-| `log4j:log4j` 1.2.17, used by `ActivityLog` (CVE-2019-17571, CVE-2022-23305, CVE-2022-23307 CRITICAL and three HIGH) | 4: no fixed version exists | Needs human review, no agent session. Log4j 1 is end of life; Trivy's only "fixed version" (2.0, for CVE-2023-26464) is Log4j 2, a different artifact |
-| `com.h2database:h2` 1.4.200, used by `CustomerRepository` (CVE-2021-42392, CVE-2022-23221 CRITICAL and two HIGH) | 4: fixed only in a new major that removes APIs the service uses | Reverted after 3 attempts: H2 2.x removes `org.h2.api.TimestampWithTimeZone`, which `CustomerRepository` reads |
-
-Each planted library has its own tests, so a bump that breaks it fails the build.
+Its dependencies are deliberately old: CVE Auto-Fix uses this service as a test case, and the expected results are kept outside this repo. Don't upgrade them by hand.
 
 ## Build
 
