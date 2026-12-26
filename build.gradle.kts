@@ -21,6 +21,9 @@ dependencyLocking {
     lockAllConfigurations()
 }
 
+// CVE-2026-118028: override Spring Boot's managed Tomcat version
+extra["tomcat.version"] = "11.0.29"
+
 dependencies {
     implementation(libs.spring.boot.starter.webmvc)
     implementation(libs.log4j1)
