@@ -17,6 +17,9 @@ repositories {
     mavenCentral()
 }
 
+// Override Spring Boot's managed Tomcat version to pick up the CVE-2026-118028 fix.
+extra["tomcat.version"] = "11.0.29"
+
 dependencyLocking {
     lockAllConfigurations()
 }
