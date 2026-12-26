@@ -5,14 +5,10 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.time.LocalDate;
-import java.time.LocalTime;
 import java.time.OffsetDateTime;
-import java.time.ZoneOffset;
 import java.util.Optional;
 import java.util.UUID;
 
-import org.h2.api.TimestampWithTimeZone;
 import org.h2.jdbcx.JdbcDataSource;
 import org.springframework.stereotype.Repository;
 
@@ -65,18 +61,12 @@ public class CustomerRepository {
                 if (!rs.next()) {
                     return Optional.empty();
                 }
-                TimestampWithTimeZone created = (TimestampWithTimeZone) rs.getObject("created_at");
+                OffsetDateTime created = rs.getObject("created_at", OffsetDateTime.class);
                 return Optional.of(new Customer(rs.getLong("id"), rs.getString("name"),
-                        rs.getString("email"), toOffsetDateTime(created)));
+                        rs.getString("email"), created));
             }
         } catch (SQLException e) {
             throw new IllegalStateException("Could not read customer " + id, e);
         }
-    }
-
-    static OffsetDateTime toOffsetDateTime(TimestampWithTimeZone ts) {
-        LocalDate date = LocalDate.of(ts.getYear(), ts.getMonth(), ts.getDay());
-        LocalTime time = LocalTime.ofNanoOfDay(ts.getNanosSinceMidnight());
-        return OffsetDateTime.of(date, time, ZoneOffset.ofTotalSeconds(ts.getTimeZoneOffsetSeconds()));
     }
 }
