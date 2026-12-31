@@ -2,7 +2,7 @@
 spring-boot = "4.2.0"
 spring-dependency-management = "1.1.7"
 log4j1 = "1.2.17"
-h2 = "1.4.200"
+h2 = "2.2.220"
 
 [libraries]
 spring-boot-starter-webmvc = { module = "org.springframework.boot:spring-boot-starter-webmvc" }
